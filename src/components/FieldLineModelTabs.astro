@@ -1,0 +1,98 @@
+---
+interface ModelOption {
+  id: string;
+  label: string;
+  iframeSrc: string;
+}
+
+interface Props {
+  models?: ModelOption[];
+  defaultModel?: string;
+}
+
+const {
+  models = [
+    { id: 't89', label: 'T89', iframeSrc: '/field_lines/09_27_2025_t89_scene.html' },
+    { id: 't96', label: 'T96', iframeSrc: '/field_lines/09_27_2025_t96_scene.html' },
+    { id: 't01', label: 'T01', iframeSrc: '/field_lines/09_27_2025_t01_scene.html' },
+    { id: 't04', label: 'T04', iframeSrc: '/field_lines/09_27_2025_t04_scene.html' },
+  ],
+  defaultModel = 't04',
+} = Astro.props;
+
+const initialModel = models.find((m) => m.id === defaultModel) ?? models[0];
+---
+
+<div class="w-full h-full flex flex-col" data-model-tabs>
+  <!-- Tab Bar -->
+  <div
+    role="tablist"
+    aria-label="Magnetic Field Models"
+    class="flex items-center justify-between px-gutter-md py-1.5 bg-surface-container-low border-b border-outline-variant shrink-0"
+  >
+    <span class="font-mono text-mono-sm text-on-surface-variant">Model</span>
+    <div class="flex items-center gap-1">
+      {models.map((model) => {
+        const isActive = model.id === initialModel.id;
+        return (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isActive ? 'true' : 'false'}
+            data-model-id={model.id}
+            data-iframe-src={model.iframeSrc}
+            class:list={[
+              'model-tab-btn font-mono text-mono-sm px-2.5 py-0.5 rounded-xs border transition-colors cursor-pointer',
+              isActive
+                ? 'bg-primary text-on-primary border-primary'
+                : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:text-on-surface',
+            ]}
+          >
+            {model.label}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Model Viewport -->
+  <div class="relative flex-1 w-full bg-surface-container-lowest overflow-hidden">
+    <iframe
+      data-model-iframe
+      src={initialModel.iframeSrc}
+      class="w-full h-full border-0 block"
+      title={`Magnetic Field Lines (${initialModel.label})`}
+    />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-model-tabs]').forEach((container) => {
+    const buttons = container.querySelectorAll<HTMLButtonElement>('.model-tab-btn');
+    const iframe = container.querySelector<HTMLIFrameElement>('[data-model-iframe]');
+    if (!iframe) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSrc = btn.dataset.iframeSrc;
+        if (!nextSrc || iframe.getAttribute('src') === nextSrc) return;
+
+        // Swap iframe source
+        iframe.setAttribute('src', nextSrc);
+        iframe.setAttribute('title', `Magnetic Field Lines (${btn.textContent?.trim()})`);
+
+        // Update active button styles
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('bg-surface-container-lowest', !active);
+          b.classList.toggle('text-on-surface-variant', !active);
+          b.classList.toggle('border-outline-variant', !active);
+        });
+      });
+    });
+  });
+</script>

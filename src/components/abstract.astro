@@ -1,0 +1,50 @@
+---
+import '../styles/global.css'
+const paper = {
+  category: 'RESEARCH ABSTRACT',
+  title: 'How does the solar wind drive convection in the polar ionosphere?',
+  authors: 'Francisco Ortega Pantoja, Roger Roglans',
+  abstract:
+    'NASA’s Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites (TRACERS ) mission uses two identical satellites in a sun-synchronous orbit around Earth to study the structure and properties of reconnection at the dayside magnetopause. Consequently, the TRACERS orbits are ideal for studying the solar wind effects on the high-latitude ionosphere. Some of these effects are the Dungey cycle and the formation of two cell convection, which are critical to understanding energy transfer in the polar caps. This  research aims to understand how the solar wind drives convection in the polar ionosphere by examining how the solar wind electric field is directly related to the electric field measurements by TRACERS and by finding statistical relationships between the solar wind electric field and the electric field in the ionosphere. To establish a direct relationship between the solar wind electric field and TRACERS electric field measurements, intervals of stable, predictable solar wind conditions were evaluated. To model the high-latitude electrodynamic response, the TS18 Statistical Convection Model was applied to reconstruct convection patterns driven by solar wind and IMF parameters. TRACERS data were overlaid on SuperDARN convection maps and analyzed over a wide range of IMF and solar wind conditions. Mapping L1 data to the magnetopause and ionosphere established a direct link between solar wind driving, magnetic reconnection, and ionospheric convection.',
+};
+---
+
+    <div class="min-h-screen flex flex-col">
+      <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-section flex flex-col items-center justify-center text-center gap-gutter-xl">
+        <article class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-xl flex flex-col items-center gap-gutter-lg">
+          <header class="w-full flex flex-col items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <h1 class="font-title font-bold text-headline-lg text-on-surface text-balance text-5xl m-5">
+              {paper.title}
+            </h1>
+            <p class="font-mono text-mono-sm text-on-surface-variant ">
+              {paper.authors}
+            </p>
+
+            <p class="font-mono text-mono-sm text-on-surface-variant">
+          Space Sciences Laboratory, University of California, Berkeley
+            </p>
+          </header>
+
+      <p class="font-body text-body-lg text-on-surface-variant text-pretty  w-9/10 m-5">
+            {paper.abstract}
+          </p>
+        </article>
+      </main>
+    </div>
+
+<style is:global>
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+</style>

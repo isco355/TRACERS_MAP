@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import MagnetosphereLogo from '../assets/magnetic.jpg';
+import { Image } from 'astro:assets';
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Observation Not Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-surface text-on-surface antialiased selection:bg-surface-variant selection:text-on-surface overflow-x-hidden"
+  >
+    <main
+      class="min-h-[100dvh] max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-lg"
+    >
+      <div
+        class="w-full max-w-md sm:max-w-lg md:max-w-2xl aspect-[12/7] rounded-sm border border-outline-variant bg-black overflow-hidden shrink-0 flex items-center justify-center"
+      >
+        <Image
+          src={MagnetosphereLogo}
+          alt="Earth's dipole magnetosphere"
+          width={1200}
+          height={650}
+          class="w-full h-full object-contain mix-blend-lighten"
+        />
+      </div>
+
+      <h1
+        class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+      >
+        Observation Not Found
+      </h1>
+    </main>
+  </body>
+</html>

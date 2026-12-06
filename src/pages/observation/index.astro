@@ -1,0 +1,129 @@
+---
+import '../../styles/global.css';
+import FieldLineModelTabs from '../../components/FieldLineModelTabs.astro';
+
+const panels = [
+  {
+    id: 'panel-efield',
+    icon: 'electric_bolt',
+    title: 'E-Field Vectors',
+    badge: 'EFI · DC – 4 MHz',
+    iframeSrc: 'https://tracers-portal.physics.uiowa.edu/teams/flight/SOC/_/survey.html?sc=TS2&period=roi&prod=imf-par-wav&year=2025&month=09&day=26&id=968.1',
+    imageSrc: '',
+  },
+  {
+    id: 'panel-fieldlines',
+    icon: 'waves',
+    title: 'Magnetic Field Lines',
+    badge: 'MAG + MSC Flux Tubes',
+    iframeSrc: '', // Handled by the FieldLineModelTabs slot component
+    imageSrc: '',
+  },
+  {
+    id: 'panel-magnetopause',
+    icon: 'shield',
+    title: 'Magnetopause Boundary',
+    badge: 'Dayside Cusp · 590 km SSO',
+    iframeSrc: '',
+    imageSrc: '/magnetopause/11_2026-07-09  2214 UTC.gif',
+  },
+  {
+    id: 'panel-combined',
+    icon: 'layers',
+    title: 'Combined Cusp Model',
+    badge: 'E-Field + B-Lines + Boundary',
+    iframeSrc: '',
+    imageSrc: '',
+  },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRACERS — Science Observatory</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-surface text-on-surface antialiased selection:bg-surface-variant selection:text-on-surface">
+    <div class="min-h-screen flex flex-col">
+      <!-- Minimal Monochrome Header -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+        <div class="max-w-[1280px] mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">orbit</span>
+            </div>
+            <span class="font-title text-title-lg text-on-surface">TRACERS Observatory</span>
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded-xs bg-surface-container-low border border-outline-variant text-on-surface-variant">
+              NASA / UIowa
+            </span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Observatory Panels</span>
+        </div>
+      </header>
+
+      <!-- 2x2 Grid Layout -->
+      <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        {panels.map((panel) => (
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <header class="px-gutter-md py-2.5 bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+                  {panel.icon}
+                </span>
+                <h2 class="font-title text-title-md text-on-surface">{panel.title}</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">{panel.badge}</span>
+            </header>
+
+            <!-- Content Area -->
+            <div id={panel.id} class="relative w-full h-[360px] bg-surface-container-lowest overflow-hidden">
+              {panel.iframeSrc ? (
+                <iframe
+                  src={panel.iframeSrc}
+                  class="w-full h-full border-0 block"
+                  title={panel.title}
+                />
+              ) : panel.imageSrc ? (
+                <img
+                  src={panel.imageSrc}
+                  alt={panel.title}
+                  class="w-full h-full object-contain block"
+                />
+              ) : panel.id === 'panel-fieldlines' ? (
+                <FieldLineModelTabs />
+              ) : (
+                <div class="w-full h-full p-gutter-md">
+                  <slot name={panel.id} />
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </main>
+    </div>
+
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </body>
+</html>

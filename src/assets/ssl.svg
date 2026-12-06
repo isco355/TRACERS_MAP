@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="UC Berkeley Space Sciences Laboratory Logo">
+  <defs>
+    
+    <path id="top-arc" d="M 46,200 A 154,154 0 1,1 354,200" />
+    
+    <path id="bottom-left-arc" d="M 30,200 A 170,170 0 0,0 165,366" />
+    <path id="bottom-right-arc" d="M 182,369 A 170,170 0 0,0 368,218" />
+  </defs>
+
+  
+  <circle cx="200" cy="200" r="196" fill="#FDB515" />
+
+  
+  <text fill="#002649" font-family="&#39;Space Grotesk&#39;, &#39;Arial Black&#39;, Impact, sans-serif" font-weight="800" font-size="31" letter-spacing="0.5">
+    <textPath href="#top-arc" startOffset="50%" text-anchor="middle">
+      Space Sciences Laboratory
+    </textPath>
+  </text>
+
+  
+  <path d="M 124,87 H 276 V 231 Q 200,196 124,231 Z" fill="#002649" />
+
+  
+  <g fill="#FDB515" stroke="#002649" stroke-width="2" stroke-linejoin="round">
+    
+    <polygon points="142,123 186,144 186,154 142,133" />
+    <polygon points="142,133 186,154 186,157 142,136" />
+
+    
+    <polygon points="214,158 258,179 258,189 214,168" />
+    <polygon points="214,168 258,189 258,192 214,171" />
+
+    
+    <polygon points="200,136 213,142 213,152 200,158 187,152 187,142" />
+    
+    <polygon points="187,142 200,148 200,174 187,168" />
+    
+    <polygon points="200,148 213,142 213,168 200,174" />
+  </g>
+
+  
+  <text x="200" y="308" fill="#002649" font-family="&#39;Impact&#39;, &#39;Arial Narrow&#39;, &#39;Space Grotesk&#39;, sans-serif" font-weight="900" font-size="84" text-anchor="middle">
+    SSL
+  </text>
+
+  
+  <text fill="#002649" font-family="&#39;Space Grotesk&#39;, &#39;Arial Black&#39;, sans-serif" font-weight="800" font-size="25.5">
+    <textPath href="#bottom-left-arc" startOffset="48%" text-anchor="middle">
+      UC Berkeley
+    </textPath>
+  </text>
+
+  
+  <text fill="#002649" font-family="&#39;Space Grotesk&#39;, &#39;Arial Black&#39;, sans-serif" font-weight="800" font-size="25.5">
+    <textPath href="#bottom-right-arc" startOffset="52%" text-anchor="middle">
+      ssl.berkeley.edu
+    </textPath>
+  </text>
+</svg>

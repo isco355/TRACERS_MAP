@@ -1,0 +1,169 @@
+---
+import '../styles/global.css';
+import Abstract from '../components/abstract.astro';
+import TRACERSICON from '../assets/TRACERS_v2.jpeg';
+import SSL from '../assets/ssl.svg';
+import BERKELEY from '../assets/berkeley.svg';
+
+import { Image } from 'astro:assets';
+const base = import.meta.env.BASE_URL;
+const site = import.meta.env.SITE;
+console.log('base url:', base);
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRACERS — Mission Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-surface text-on-surface antialiased selection:bg-surface-variant selection:text-on-surface overflow-x-hidden"
+  >
+    <div class="min-h-screen flex flex-col">
+      <!-- Viewport-fitted Hero Section -->
+      <section
+        aria-label="Mission Hero"
+        class="min-h-[100dvh] max-w-[1280px] w-full mx-auto px-4 sm:px-page-margin py-6 sm:py-12 md:py-16 flex flex-col items-center justify-center text-center gap-5 sm:gap-8 md:gap-10"
+      >
+        <!-- Responsive Main Mission Emblem -->
+        <div
+          class="w-44 h-44 sm:w-80 sm:h-80 md:w-[440px] md:h-[440px] rounded-full border border-outline-variant bg-surface-container-lowest p-2 sm:p-3 overflow-hidden shrink-0 flex items-center justify-center shadow-xl"
+        >
+          <Image
+            src={TRACERSICON}
+            alt="TRACERS twin-satellite magnetic cusp mission emblem"
+            width={880}
+            height={880}
+            class="w-full h-full object-contain rounded-full"
+          />
+        </div>
+
+        <!-- Primary Research Description & CTA -->
+        <div class="flex flex-col items-center gap-5 sm:gap-7 max-w-3xl w-full">
+          <p
+            class="font-body text-base sm:text-xl leading-relaxed text-on-surface text-pretty"
+          >
+            This research investigates how the solar wind drives polar ionospheric convection by relating solar wind electric field data at L1 to TRACERS measurements in the ionosphere, establishing a direct link between solar wind driving, magnetic reconnection, and convection.
+          </p>
+
+          <a
+            href={`${base}/select`}
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3.5 sm:px-8 sm:py-4 rounded-sm bg-primary text-on-primary font-label text-sm sm:text-base font-semibold tracking-wide shadow-md hover:opacity-90 active:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change"
+          >
+            <span class="text-balance">View Electric Field and Electric Field Mapping</span>
+            <span class="material-symbols-outlined text-[18px] sm:text-[20px] shrink-0" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+        </div>
+
+        <!-- Subtle Credits & Institutional Badges -->
+        <div
+          class="mt-2 sm:mt-6 pt-4 sm:pt-6 border-t border-outline-variant/30 w-full max-w-xl flex flex-col items-center gap-2.5 sm:gap-3 text-[11px] text-on-surface-variant/80 opacity-90 sm:opacity-70 sm:hover:opacity-100 transition-opacity duration-200"
+        >
+          <p class="font-body flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 leading-relaxed">
+            <a
+              href="https://www.linkedin.com/in/franciscoortegapantoja/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Francisco Ortega Pantoja on LinkedIn"
+              class="font-medium text-on-surface-variant hover:text-on-surface underline decoration-outline-variant/60 underline-offset-4 hover:decoration-primary transition-colors duration-200"
+            >
+              Francisco Ortega Pantoja
+            </a>
+            <span class="text-on-surface-variant/70">(Student Researcher),</span>
+            <span>supervised by</span>
+            <a
+              href="https://www.ssl.berkeley.edu/people/roger-roglans/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Roger Roglans at UC Berkeley SSL"
+              class="font-medium text-on-surface-variant hover:text-on-surface underline decoration-outline-variant/60 underline-offset-4 hover:decoration-primary transition-colors duration-200"
+            >
+              Roger Roglans
+            </a>
+          </p>
+
+          <!-- Compact Institutional Logos Row -->
+          <div
+            class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+            aria-label="Affiliated Institutions"
+          >
+            <!-- UC Berkeley -->
+            <a
+              href="https://www.berkeley.edu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2 py-1 sm:py-0.5 rounded border border-outline-variant/30 bg-surface-container-lowest/40 hover:border-outline-variant transition-colors"
+              title="University of California, Berkeley"
+            >
+              <Image
+                src={BERKELEY}
+                alt="UC Berkeley seal"
+                width={14}
+                height={14}
+                class="w-3.5 h-3.5 object-contain shrink-0 opacity-85"
+              />
+              <span class="font-mono text-[10px] tracking-wider uppercase text-on-surface-variant">
+                UC Berkeley
+              </span>
+            </a>
+
+            <span class="hidden sm:inline-block h-3 w-px bg-outline-variant/40" aria-hidden="true"></span>
+
+            <!-- UC Berkeley Space Sciences Lab -->
+            <a
+              href="https://www.ssl.berkeley.edu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2 py-1 sm:py-0.5 rounded border border-outline-variant/30 bg-surface-container-lowest/40 hover:border-outline-variant transition-colors"
+              title="UC Berkeley Space Sciences Laboratory"
+            >
+              <Image
+                src={SSL}
+                alt="UC Berkeley Space Sciences Laboratory logo"
+                width={14}
+                height={14}
+                class="w-3.5 h-3.5 object-contain shrink-0 opacity-85"
+              />
+              <span class="font-mono text-[10px] tracking-wider uppercase text-on-surface-variant">
+                UC Berkeley Space Sciences Lab
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission Abstract Container -->
+      <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-page-margin pb-section">
+        <Abstract />
+      </div>
+    </div>
+
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </body>
+</html>
